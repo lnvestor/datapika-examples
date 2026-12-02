@@ -1,11 +1,11 @@
 ---
 name: datapika
-description: Fetch live public web data with the Datapika actors on Apify. Use when the user asks for job listings or hiring signals (LinkedIn, Indeed, Glassdoor, ZipRecruiter, company career sites), Reddit posts or comments, TikTok, Douyin, Bilibili, Kuaishou, YouTube, Threads or WeChat content, TikTok Shop products, Trustpilot reviews, Facebook/Instagram or Google ads, Google Maps places, Airbnb listings, hotel prices or Google Flights fares, and wants real rows instead of a guess.
+description: Fetch live public web data with the Datapika actors on Apify. Use when the user asks for job listings or hiring signals (LinkedIn, Indeed, Glassdoor, ZipRecruiter, company career sites), Reddit posts or comments, TikTok, Douyin, Bilibili, Kuaishou, YouTube, Threads or WeChat content, TikTok Shop products, Trustpilot reviews, Facebook/Instagram or Google ads, influencers or creators to contact (TikTok, Instagram, YouTube creators with emails, micro influencers, UGC creators), Google Maps places, Airbnb listings, hotel prices or Google Flights fares, and wants real rows instead of a guess.
 ---
 
 # Datapika: live web data for agents
 
-Datapika runs 19 web data actors on Apify. Each one takes a JSON input, collects public data, and returns rows as JSON. Runs bill per result on the user's Apify account. Current prices are on each actor page at https://datapika.com/actors.
+Datapika runs 20 web data actors on Apify. Each one takes a JSON input, collects public data, and returns rows as JSON. Runs bill per result on the user's Apify account. Current prices are on each actor page at https://datapika.com/actors.
 
 ## Pick the actor
 
@@ -17,6 +17,7 @@ Datapika runs 19 web data actors on Apify. Each one takes a JSON input, collects
 | Every open job at one company (career site or ATS) | `career-site-ats-jobs-scraper` | read the input schema first |
 | Reddit posts, comments, subreddits, users | `reddit-scraper` | `{"startUrls":["https://www.reddit.com/r/Python/top/?t=week"],"maxItems":20}` |
 | TikTok, Douyin or Bilibili videos, profiles, comments | `tiktok-douyin-bilibili-scraper` | `{"mode":"user_posts","urls":["https://www.tiktok.com/@tiktok"],"maxItems":20}` |
+| Influencers and creators by niche, with followers, engagement and published emails | `influencer-finder` | `{"keywords":["skincare"],"platforms":["tiktok","instagram","youtube"],"minFollowers":5000,"maxFollowers":100000,"onlyWithEmail":true,"maxCreators":20}` |
 | TikTok Shop products, prices, units sold | `tiktok-shop-scraper` | read the input schema first |
 | YouTube videos, Shorts, comments, channels | `youtube-video-scraper` | read the input schema first |
 | Threads posts and replies | `threads-scraper` | read the input schema first |
@@ -28,6 +29,13 @@ Datapika runs 19 web data actors on Apify. Each one takes a JSON input, collects
 | Airbnb listings, prices, calendars | `airbnb-scraper` | `{"mode":"search_by_url","searchUrl":"https://www.airbnb.com/s/Lisbon--Portugal/homes?checkin=YYYY-MM-DD&checkout=YYYY-MM-DD&adults=2","currency":"USD","maxResults":20}` |
 | Hotel and rental prices across booking sites | `hotel-rental-scraper` | `{"location":"Lisbon, Portugal","checkIn":"30 days","nights":2,"adults":2,"sites":["booking","airbnb","vrbo"],"maxResultsPerSite":10,"currency":"USD"}` |
 | Flight itineraries and fares | `google-flights-scraper` | `{"from_airport":"JFK","to_airport":"LAX","date":"YYYY-MM-DD","trip":"one-way","max_results":20}` |
+
+## Example requests
+
+- "Find 30 micro influencers in skincare on TikTok and Instagram with emails" → `influencer-finder` with `minFollowers` 5000, `maxFollowers` 100000, `onlyWithEmail` true.
+- "Get the emails of these creators: @handle1, @handle2" → `influencer-finder` with `profiles`.
+- "Remote data engineer jobs posted this week in Austin" → `job-board-scraper`.
+- "What does Reddit say about Notion vs Obsidian?" → `reddit-scraper` with `searches`.
 
 ## Run it
 

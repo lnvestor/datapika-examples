@@ -1,8 +1,8 @@
 {
   "name": "datapika",
   "displayName": "Datapika",
-  "version": "1.0.0",
-  "description": "Live public web data for your agent: jobs across 8 boards, Reddit, TikTok, YouTube, reviews, ad libraries, Google Maps, Airbnb, flights and hotels. Skill + MCP server.",
+  "version": "1.0.1",
+  "description": "Live public web data for your agent: jobs across 8 boards, Reddit, TikTok, YouTube, influencers with emails, reviews, ad libraries, Google Maps, Airbnb, flights and hotels. Skill + MCP server.",
   "author": {
     "name": "Datapika",
     "url": "https://datapika.com"
@@ -16,6 +16,7 @@
     "jobs",
     "reddit",
     "tiktok",
+    "influencers",
     "google-maps",
     "mcp",
     "apify"
